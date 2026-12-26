@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Companion for Desktop Invoicing — concept demo by 92 Logics</title>
+<meta name="description" content="Dashboard, invoices list, stock view and AI overdue-payment reminders as a browser companion. Concept demo by 92 Logics. Example data only.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-banner" role="note"><strong>Concept:</strong> modernised replacement for a legacy WebForms screen</div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><span class="logo" aria-hidden="true">🧾</span><span>Invoice Companion <small>concept demo</small></span></a>
+    <div class="tabs" role="tablist" aria-label="Demo screens">
+      <button type="button" role="tab" id="tab-dash" aria-controls="dash" aria-selected="true" tabindex="0">Dashboard</button>
+      <button type="button" role="tab" id="tab-invoices" aria-controls="invoices" aria-selected="false" tabindex="-1">Invoices</button>
+      <button type="button" role="tab" id="tab-stock" aria-controls="stock" aria-selected="false" tabindex="-1">Stock</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap page-head">
+    <div>
+      <h1>A web companion for desktop invoicing</h1>
+      <p class="lead">See invoices, stock and key figures from any device, with AI-drafted reminders for overdue payments.</p>
+    </div>
+    <span class="chip" title="All names, numbers and records on this page are made up">Example data</span>
+  </div>
+<section class="wrap panel" role="tabpanel" id="dash" aria-labelledby="tab-dash" >
+
+<div class="grid g4" id="kpis"></div>
+<div class="grid split" style="margin-top:1rem">
+  <div class="card">
+    <h2>Monthly invoiced vs paid <span class="chip">Example data</span></h2>
+    <svg id="chart" viewBox="0 0 520 220" role="img" aria-label="Bar chart of monthly invoiced and paid amounts" style="width:100%;height:auto"></svg>
+    <p class="small"><span class="badge b-info">Invoiced</span> <span class="badge b-ok">Paid</span></p>
+  </div>
+  <div class="card">
+    <h2>Needs attention</h2>
+    <ul class="list" id="attn"></ul>
+  </div>
+</div>
+
+</section>
+<section class="wrap panel" role="tabpanel" id="invoices" aria-labelledby="tab-invoices"  hidden>
+
+<div class="card">
+  <div class="page-head"><h2>Invoices <span class="chip">Example data</span></h2>
+    <div class="row"><label for="iflt" style="margin:0">Status</label><select id="iflt" style="width:auto"><option value="all">All</option><option>Paid</option><option>Due</option><option>Overdue</option></select></div></div>
+  <div class="table-wrap"><table><caption class="sr-only">Invoices</caption><thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Issued</th><th scope="col">Due</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody id="invRows"></tbody></table></div>
+</div>
+<div class="card ai" style="margin-top:1rem">
+  <h2><span class="ai-tag">✦ AI reminders</span> Overdue-payment reminders</h2>
+  <button type="button" class="primary small" id="remBtn">Draft reminders</button>
+  <div id="remOut" aria-live="polite" style="margin-top:.6rem"></div>
+  <p class="ai-note">Simulated drafts from a template based on days overdue. Nothing is sent; the owner reviews and sends each reminder.</p>
+</div>
+
+</section>
+<section class="wrap panel" role="tabpanel" id="stock" aria-labelledby="tab-stock"  hidden>
+
+<div class="card">
+  <div class="page-head"><h2>Stock <span class="chip">Example data</span></h2><label class="row" style="margin:0"><input type="checkbox" id="lowOnly"> Low stock only</label></div>
+  <div class="table-wrap"><table><caption class="sr-only">Stock levels</caption><thead><tr><th scope="col">Item</th><th scope="col">SKU</th><th scope="col">On hand</th><th scope="col">Reorder at</th><th scope="col">Unit price</th><th scope="col">Status</th></tr></thead><tbody id="stkRows"></tbody></table></div>
+</div>
+
+</section>
+</main>
+<footer class="foot">
+  <p>Concept demo by 92 Logics — <a href="https://www.92logics.com">https://www.92logics.com</a></p>
+  <p class="small">Independent concept with fictional example data. Not affiliated with, and not based on the screens, code or data of, any existing product.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
